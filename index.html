@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Online</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <img src="img/ChatGPT Image Aug 2, 2025, 01_41_17 PM.png" alt="">LucasStore</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Produtos</a></li>
+                <li><a href="cart.html">Carrinho (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Bem-vindo à LucasStore!</h1>
+            <p>Os melhores produtos e os menores preços!</p>
+            <a href="products.html" class="btn btn-primary">Ver Produtos</a>
+        </section>
+
+        <section class="featured">
+            <h2>Produtos em Destaque</h2>
+            <div class="products-grid" id="featured-products">
+                <!-- Carregado via JavaScript -->
+                <div class="loading">Carregando produtos...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 LucasStore dados de: <a href="https://fakestoreapi.com/" style="font-weight: none; color: white ;">fakestoreapi.com</a></p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

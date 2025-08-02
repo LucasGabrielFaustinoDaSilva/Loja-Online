@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - Loja API</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/checkout.css" />
+  </head>
+  <body>
+    <header>
+      <div class="container navbar">
+        <div class="logo">Loja API</div>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Produtos</a></li>
+          <li>
+            <a href="cart.html">Carrinho (<span id="cart-count">0</span>)</a>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="checkout-section">
+        <h1>Finalizar Compra</h1>
+
+        <div class="checkout-container">
+          <form id="checkout-form" class="checkout-form">
+            <h2>Informações de Entrega</h2>
+
+            <div class="form-group">
+              <label for="name">Nome Completo</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="address">Endereço</label>
+              <input type="text" id="address" name="address" required />
+            </div>
+
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="city">Cidade</label>
+                <input type="text" id="city" name="city" required />
+              </div>
+
+              <div class="form-group">
+                <label for="state">Estado</label>
+                <select id="state" name="state" required>
+                  <option value="">Selecione um estado</option>
+                  <option value="AC">Acre</option>
+                  <option value="AL">Alagoas</option>
+                  <option value="AP">Amapá</option>
+                  <option value="AM">Amazonas</option>
+                  <option value="BA">Bahia</option>
+                  <option value="CE">Ceará</option>
+                  <option value="DF">Distrito Federal</option>
+                  <option value="ES">Espírito Santo</option>
+                  <option value="GO">Goiás</option>
+                  <option value="MA">Maranhão</option>
+                  <option value="MT">Mato Grosso</option>
+                  <option value="MS">Mato Grosso do Sul</option>
+                  <option value="MG">Minas Gerais</option>
+                  <option value="PA">Pará</option>
+                  <option value="PB">Paraíba</option>
+                  <option value="PR">Paraná</option>
+                  <option value="PE">Pernambuco</option>
+                  <option value="PI">Piauí</option>
+                  <option value="RJ">Rio de Janeiro</option>
+                  <option value="RN">Rio Grande do Norte</option>
+                  <option value="RS">Rio Grande do Sul</option>
+                  <option value="RO">Rondônia</option>
+                  <option value="RR">Roraima</option>
+                  <option value="SC">Santa Catarina</option>
+                  <option value="SP">São Paulo</option>
+                  <option value="SE">Sergipe</option>
+                  <option value="TO">Tocantins</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cep">CEP</label>
+              <input type="text" id="cep" name="cep" required />
+            </div>
+
+            <h2>Método de Pagamento</h2>
+
+            <div class="payment-methods">
+              <div class="payment-option">
+                <input
+                  type="radio"
+                  id="credit-card"
+                  name="payment"
+                  value="credit-card"
+                  checked
+                />
+                <label for="credit-card">Cartão de Crédito</label>
+              </div>
+
+              <div class="payment-option">
+                <input type="radio" id="paypal" name="payment" value="paypal" />
+                <label for="paypal">PayPal</label>
+              </div>
+            </div>
+
+            <div id="credit-card-fields" class="payment-fields">
+              <div class="form-group">
+                <label for="card-number">Número do Cartão</label>
+                <input
+                  type="text"
+                  id="card-number"
+                  name="card-number"
+                  placeholder="1234 5678 9012 3456"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="card-name">Nome no Cartão</label>
+                <input type="text" id="card-name" name="card-name" />
+              </div>
+
+              <div class="form-group-row">
+                <div class="form-group">
+                  <label for="card-expiry">Validade (MM/AA)</label>
+                  <input
+                    type="text"
+                    id="card-expiry"
+                    name="card-expiry"
+                    placeholder="MM/AA"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="card-cvv">CVV</label>
+                  <input
+                    type="text"
+                    id="card-cvv"
+                    name="card-cvv"
+                    placeholder="123"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group terms">
+              <input type="checkbox" id="terms" name="terms" required />
+              <label for="terms"
+                >Eu concordo com os <a href="#">Termos e Condições</a></label
+              >
+            </div>
+
+            <button type="submit" class="btn btn-primary submit-btn">
+              Finalizar Pedido
+            </button>
+          </form>
+
+          <div class="order-summary">
+            <h2>Resumo do Pedido</h2>
+            <div class="summary-items" id="summary-items">
+              <!-- Itens serão carregados via JavaScript -->
+            </div>
+            <div class="summary-totals">
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="summary-subtotal">$0.00</span>
+              </div>
+              <div class="summary-row">
+                <span>Frete</span>
+                <span id="summary-shipping">$0.00</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total</span>
+                <span id="summary-total">$0.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        &copy; 2023 LucasStore dados de:
+        <a
+          href="https://fakestoreapi.com/"
+          style="font-weight: none; color: white"
+          >fakestoreapi.com</a
+        >
+      </p>
+    </footer>
+
+    <script type="module" src="js/checkout.js"></script>
+  </body>
+</html>

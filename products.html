@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todos os Produtos - Loja API</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+</head>
+<body>
+    <header>
+        <div class="container navbar">
+            <div class="logo">Loja API</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Produtos</a></li>
+                <li><a href="cart.html">Carrinho (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="products-header">
+            <h1>Todos os Produtos</h1>
+            <div class="filters">
+                <select id="category-filter">
+                    <option value="all">Todas Categorias</option>
+                    <option value="electronics">Eletrônicos</option>
+                    <option value="jewelery">Joias</option>
+                    <option value="men's clothing">Roupas Masculinas</option>
+                    <option value="women's clothing">Roupas Femininas</option>
+                </select>
+                <select id="sort-by">
+                    <option value="default">Ordenar por</option>
+                    <option value="price-asc">Preço: Menor para Maior</option>
+                    <option value="price-desc">Preço: Maior para Menor</option>
+                    <option value="name-asc">Nome: A-Z</option>
+                    <option value="name-desc">Nome: Z-A</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="all-products">
+            <div class="products-grid" id="products-container">
+                <div class="loading">Carregando produtos...</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 LucasStore dados de: <a href="https://fakestoreapi.com/" style="font-weight: none; color: white ;">fakestoreapi.com</a></p>
+    </footer>
+
+    <script type="module" src="js/products.js"></script>
+</body>
+</html>

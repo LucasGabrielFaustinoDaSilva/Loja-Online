@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - Loja API</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+    <header>
+        <div class="container navbar">
+            <div class="logo">Loja API</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Produtos</a></li>
+                <li><a href="cart.html">Carrinho (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="cart-section">
+            <h1>Seu Carrinho</h1>
+            
+            <div class="cart-container">
+                <div class="cart-items" id="cart-items">
+                    <div class="loading">Carregando carrinho...</div>
+                </div>
+                
+                <div class="cart-summary">
+                    <h2>Resumo do Pedido</h2>
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Frete</span>
+                            <span id="shipping">$0.00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span id="total">$0.00</span>
+                        </div>
+                    </div>
+                    <a href="checkout.html" class="btn btn-primary checkout-btn">Finalizar Compra</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 LucasStore dados de: <a href="https://fakestoreapi.com/" style="font-weight: none; color: white ;">fakestoreapi.com</a></p>
+    </footer>
+
+    <script type="module" src="js/cart.js"></script>
+</body>
+</html>
